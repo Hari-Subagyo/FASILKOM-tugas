@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Section</title>
+  <style>
+    :root{
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg: #0b1220;
+        --surface: #0f172a;
+        --text: #e5e7eb;
+        --muted: #cbd5e1;
+        --border: #1f2937;
+      }
+    }
+
+    *{ box-sizing: border-box; }
+    body{
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ABOUT */
+    #about{ scroll-margin-top: var(--nav-height, 72px); }
+    .about{
+      padding: 72px 0;
+    }
+    .container{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    .about-card{
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.08);
+    }
+    .about-card::before{
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      opacity: .95;
+    }
+
+    .about-title{
+      margin: 0 0 8px;
+      font-weight: 800;
+      letter-spacing: .2px;
+      font-size: clamp(1.6rem, 2.2vw, 2rem);
+    }
+    .about-lead{
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.2vw, 1.08rem);
+      max-width: 68ch;
+    }
+
+    .about-grid{
+      display: grid;
+      gap: 24px;
+    }
+    @media (min-width: 768px){
+      .about-grid{
+        grid-template-columns: 2fr 1fr;
+        gap: 32px;
+      }
+    }
+
+    .list-box h3{
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      letter-spacing: .2px;
+    }
+    .feature-list{
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .feature-list li{
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+    .feature-list li::before{
+      content: "";
+      width: 12px; height: 12px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 0 3px rgba(56,189,248,.18);
+    }
+  </style>
+</head>
+<body>
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="about-card" role="region" aria-label="Tentang Saya">
+        <h2 id="about-title" class="about-title">Tentang Saya</h2>
+        <p class="about-lead">
+          Saya, Hari Subagyo, seorang Pengajar Pendidikan Vokasi yang antusias membangun pengalaman digital yang jelas, cepat, dan inklusif. 
+          Saya menikmati memecahkan masalah lewat desain yang sederhana namun bernilai, berkolaborasi lintas tim, dan terus 
+          belajar agar solusi yang dibuat relevan serta berdampak.
+        </p>
+
+        <div class="about-grid">
+          <!-- Kolom deskripsi (tambahkan paragraf tambahan bila perlu) -->
+          <div>
+            <p class="about-lead" style="margin:0;">
+              Di luar pekerjaan, saya suka mengeksplorasi sistem desain, micro-interactions, dan cara meningkatkan 
+              keterbacaan di berbagai perangkat. Prinsip saya: fokus pada kebutuhan pengguna, konsistensi visual, 
+              dan performa yang terasa cepat.
+            </p>
+          </div>
+
+          <!-- Kolom daftar -->
+          <div class="lists">
+            <div class="list-box" aria-labelledby="hobi-title">
+              <h3 id="hobi-title">Hobi & Minat</h3>
+              <ul class="feature-list">
+                <li>UI/UX design & prototyping</li>
+                <li>Fotografi street/produk</li>
+                <li>Lari pagi & hiking</li>
+                <li>Membaca nonfiksi & menulis ringkasan</li>
+              </ul>
+            </div>
+
+            <div class="list-box" aria-labelledby="kelebihan-title" style="margin-top:20px;">
+              <h3 id="kelebihan-title">Kelebihan</h3>
+              <ul class="feature-list">
+                <li>Problem solving dan critical thinking</li>
+                <li>Komunikasi dan kolaborasi lintas tim</li>
+                <li>Perhatian pada detail & aksesibilitas</li>
+                <li>Manajemen waktu dan prioritas</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</body>
+</html>

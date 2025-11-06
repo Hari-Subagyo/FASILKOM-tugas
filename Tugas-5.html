@@ -1,0 +1,198 @@
+Berikut Contact Section yang rapi, responsif, dengan minimal 2 metode (email + social media), ikon sederhana, dan link yang benar. Siap ditempel ke halaman Anda.
+
+```html
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Section</title>
+  <style>
+    :root{
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --radius: 14px;
+      --gap: 16px;
+      --gap-lg: 22px;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg: #0b1220;
+        --surface: #0f172a;
+        --text: #e5e7eb;
+        --muted: #cbd5e1;
+        --border: #1f2937;
+      }
+    }
+
+    *{ box-sizing: border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* Section */
+    #contact{ scroll-margin-top: var(--nav-height, 72px); }
+    .contact{ padding: 72px 0; }
+    .container{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    .section-head{ margin-bottom: 22px; }
+    .section-title{
+      margin: 0 0 6px;
+      font-weight: 800;
+      letter-spacing: .2px;
+      font-size: clamp(1.6rem, 2.2vw, 2rem);
+    }
+    .section-lead{
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.2vw, 1.08rem);
+      max-width: 68ch;
+    }
+
+    /* Cards grid */
+    .cards{
+      display: grid;
+      gap: var(--gap-lg);
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    /* Clickable card as link */
+    .contact-card{
+      display: grid;
+      grid-template-columns: 48px 1fr auto;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 6px 18px rgba(0,0,0,.06);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background-color .18s ease;
+    }
+    .contact-card:hover,
+    .contact-card:focus-visible{
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0,0,0,.10);
+      border-color: rgba(56,189,248,.45);
+      outline: none;
+      background: linear-gradient(0deg, rgba(56,189,248,.06), rgba(56,189,248,.06)), var(--surface);
+    }
+
+    .icon{
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; font-size: 22px;
+      box-shadow: 0 6px 16px rgba(56,189,248,.25);
+      flex: 0 0 auto;
+    }
+    .title{
+      margin: 0; font-size: 1.05rem; letter-spacing: .2px;
+    }
+    .meta{
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: .95rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .action{
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-left: 8px;
+      transition: transform .18s ease, color .18s ease;
+    }
+    .contact-card:hover .action{ transform: translateX(2px); color: var(--accent); }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .contact-card{ transition: none; }
+      .action{ transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="contact-title" class="section-title">Contact</h2>
+        <p class="section-lead">Terbuka untuk kolaborasi, proyek freelance, atau sekadar say hi. Pilih metode kontak yang paling nyaman.</p>
+      </div>
+
+      <div class="cards" role="list">
+        <!-- Email -->
+        <a class="contact-card" role="listitem"
+           href="mailto:hello@contoh.com?subject=Halo%20[Your%20Name]&body=Hai%2C%20saya%20ingin%20mendiskusikan..."
+           aria-label="Kirim email ke harisubagyo63polnes08@gmail.com">
+          <div class="icon" aria-hidden="true">✉️</div>
+          <div>
+            <h3 class="title">Email</h3>
+            <p class="meta">harisubagyo63polnes08@gmail.com</p>
+          </div>
+          <span class="action" aria-hidden="true">↗</span>
+        </a>
+
+        <!-- LinkedIn -->
+        <a class="contact-card" role="listitem"
+           href="https://www.linkedin.com/in/username" target="_blank" rel="noopener noreferrer"
+           aria-label="Kunjungi LinkedIn username (buka tab baru)">
+          <div class="icon" aria-hidden="true">💼</div>
+          <div>
+            <h3 class="title">LinkedIn</h3>
+            <p class="meta">linkedin.com/in/username</p>
+          </div>
+          <span class="action" aria-hidden="true">↗</span>
+        </a>
+
+        <!-- GitHub -->
+        <a class="contact-card" role="listitem"
+           href="https://github.com/username" target="_blank" rel="noopener noreferrer"
+           aria-label="Kunjungi GitHub username (buka tab baru)">
+          <div class="icon" aria-hidden="true">🧑‍💻</div>
+          <div>
+            <h3 class="title">GitHub</h3>
+            <p class="meta">github.com/username</p>
+          </div>
+          <span class="action" aria-hidden="true">↗</span>
+        </a>
+
+        <!-- Instagram (opsional: ganti dengan platform lain seperti X, Dribbble, dsb.) -->
+        <a class="contact-card" role="listitem"
+           href="https://instagram.com/username" target="_blank" rel="noopener noreferrer"
+           aria-label="Kunjungi Instagram username (buka tab baru)">
+          <div class="icon" aria-hidden="true">📸</div>
+          <div>
+            <h3 class="title">Instagram</h3>
+            <p class="meta">@subag_yo9784</p>
+          </div>
+          <span class="action" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
+```
+
+Kustomisasi cepat:
+- Ganti username/alamat: edit href dan teks pada .meta (email, LinkedIn, GitHub, Instagram).
+- Tambah/hapus metode: duplikasi/hapus blok .contact-card; grid menyesuaikan otomatis.
+- Aksen/tema: sesuaikan --accent dan --accent-2; sudah mendukung dark mode.
+- Integrasi: kalau sudah ada halaman, tempel <section id="contact"> dan pindahkan CSS ke stylesheet Anda.

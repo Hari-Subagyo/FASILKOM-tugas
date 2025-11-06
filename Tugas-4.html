@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Skills/Interests Section</title>
+  <style>
+    :root{
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --radius: 14px;
+      --gap: 16px;
+      --gap-lg: 24px;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg: #0b1220;
+        --surface: #0f172a;
+        --text: #e5e7eb;
+        --muted: #cbd5e1;
+        --border: #1f2937;
+      }
+    }
+
+    *{ box-sizing: border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* Section */
+    #skills{ scroll-margin-top: var(--nav-height, 72px); }
+    .skills{ padding: 72px 0; }
+    .container{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    .section-head{
+      margin-bottom: 22px;
+    }
+    .section-title{
+      margin: 0 0 6px;
+      font-weight: 800;
+      letter-spacing: .2px;
+      font-size: clamp(1.6rem, 2.2vw, 2rem);
+    }
+    .section-lead{
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.2vw, 1.08rem);
+      max-width: 68ch;
+    }
+
+    /* Cards grid */
+    .cards{
+      display: grid;
+      gap: var(--gap-lg);
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+    .card{
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 18px;
+      display: grid;
+      gap: 10px;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      box-shadow: 0 6px 18px rgba(0,0,0,.06);
+    }
+    .card:hover,
+    .card:focus-within{
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0,0,0,.1);
+      border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+    }
+
+    .icon{
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 22px;
+      box-shadow: 0 6px 16px rgba(56,189,248,.25);
+    }
+    .card-title{
+      margin: 0;
+      font-size: 1.05rem;
+      letter-spacing: .2px;
+    }
+    .card-text{
+      margin: 0;
+      color: var(--muted);
+      font-size: .98rem;
+    }
+    .tags{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+      padding: 0;
+      list-style: none;
+    }
+    .tag{
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: .85rem;
+      line-height: 1;
+      color: var(--text);
+      background: rgba(56,189,248,.12);
+      border: 1px solid rgba(56,189,248,.25);
+    }
+
+    @media (min-width: 768px){
+      .card{ padding: 20px 20px; gap: 12px; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .card{ transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <section id="skills" class="skills" aria-labelledby="skills-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="skills-title" class="section-title">Skills & Interests</h2>
+        <p class="section-lead">Beberapa keahlian dan minat yang saya tekuni, disajikan dalam layout kartu yang rapi.</p>
+      </div>
+
+      <div class="cards" role="list">
+        <article class="card" role="listitem">
+          <div class="icon" aria-hidden="true">💻</div>
+          <h3 class="card-title">Frontend Development</h3>
+          <p class="card-text">Membangun antarmuka yang cepat, responsif, dan aksesibel.</p>
+          <ul class="tags" aria-label="Teknologi terkait">
+            <li class="tag">HTML</li>
+            <li class="tag">CSS</li>
+            <li class="tag">JavaScript</li>
+          </ul>
+        </article>
+
+        <article class="card" role="listitem">
+          <div class="icon" aria-hidden="true">🎨</div>
+          <h3 class="card-title">UI/UX Design</h3>
+          <p class="card-text">Riset cepat, wireframing, prototyping, dan desain sistem yang konsisten.</p>
+          <ul class="tags" aria-label="Alat & praktik">
+            <li class="tag">Figma</li>
+            <li class="tag">Accessibility</li>
+            <li class="tag">Design System</li>
+          </ul>
+        </article>
+
+        <article class="card" role="listitem">
+          <div class="icon" aria-hidden="true">⚙️</div>
+          <h3 class="card-title">Backend Basics</h3>
+          <p class="card-text">Menyusun API ringan dan integrasi data untuk kebutuhan produk.</p>
+          <ul class="tags" aria-label="Teknologi terkait">
+            <li class="tag">Node.js</li>
+            <li class="tag">REST</li>
+            <li class="tag">SQLite</li>
+          </ul>
+        </article>
+
+        <article class="card" role="listitem">
+          <div class="icon" aria-hidden="true">📷</div>
+          <h3 class="card-title">Photography (Interest)</h3>
+          <p class="card-text">Eksplorasi visual: street, produk, dan storytelling lewat gambar.</p>
+          <ul class="tags" aria-label="Fokus">
+            <li class="tag">Street</li>
+            <li class="tag">Produk</li>
+            <li class="tag">Color grading</li>
+          </ul>
+        </article>
+
+        <article class="card" role="listitem">
+          <div class="icon" aria-hidden="true">✍️</div>
+          <h3 class="card-title">Writing & Docs</h3>
+          <p class="card-text">Menulis dokumentasi yang ringkas untuk kolaborasi yang lancar.</p>
+          <ul class="tags" aria-label="Gaya">
+            <li class="tag">How-to</li>
+            <li class="tag">Guidelines</li>
+            <li class="tag">Changelog</li>
+          </ul>
+        </article>
+
+        <article class="card" role="listitem">
+          <div class="icon" aria-hidden="true">🤖</div>
+          <h3 class="card-title">AI & Automation</h3>
+          <p class="card-text">Memanfaatkan AI untuk prototyping cepat dan otomasi tugas.</p>
+          <ul class="tags" aria-label="Topik">
+            <li class="tag">Prompts</li>
+            <li class="tag">Skrip</li>
+            <li class="tag">Workflow</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

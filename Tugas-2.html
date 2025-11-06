@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hero/Profile Section</title>
+  <style>
+    :root{
+      --hero-fg: #f8fafc;               /* warna teks */
+      --hero-fg-muted: #cbd5e1;         /* warna teks sekunder */
+      --hero-bg: #0b1220;               /* dasar background */
+      --accent-1: #38bdf8;              /* cyan glow */
+      --accent-2: #a78bfa;              /* violet glow */
+      --card-bg: rgba(17,25,40,.55);    /* glassmorphism surface */
+      --card-border: rgba(255,255,255,.12);
+      --radius: 16px;
+      --gap: 18px;
+      --avatar-size: 128px;
+    }
+
+    *{ box-sizing: border-box; }
+    body{
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial;
+      color: var(--hero-fg);
+      background: #0b1220;
+    }
+
+    /* HERO */
+    .hero{
+      position: relative;
+      min-height: 85vh;
+      display: grid;
+      place-items: center;
+      padding: 96px 16px;
+      isolation: isolate;
+      color: var(--hero-fg);
+      /* Layered gradient background + subtle texture */
+      background:
+        radial-gradient(60% 80% at 100% 0%, color-mix(in oklab, var(--accent-1) 40%, transparent) 0%, transparent 60%),
+        radial-gradient(60% 80% at 0% 100%, color-mix(in oklab, var(--accent-2) 40%, transparent) 0%, transparent 60%),
+        linear-gradient(180deg, #0b1220 0%, #0f172a 100%);
+      overflow: hidden;
+    }
+    /* Decorative glow blobs */
+    .hero::before,
+    .hero::after{
+      content:"";
+      position:absolute;
+      width: 48vw; height: 48vw;
+      border-radius: 50%;
+      filter: blur(64px);
+      opacity: .25;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .hero::before{
+      background: var(--accent-1);
+      top: -10vw; right: -8vw;
+    }
+    .hero::after{
+      background: var(--accent-2);
+      bottom: -12vw; left: -10vw;
+    }
+
+    .container{
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .profile-card{
+      display: grid;
+      gap: var(--gap);
+      justify-items: center;
+      text-align: center;
+      padding: 28px 28px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      box-shadow:
+        0 10px 30px rgba(0,0,0,.45),
+        inset 0 1px 0 rgba(255,255,255,.04);
+      backdrop-filter: blur(10px) saturate(120%);
+      -webkit-backdrop-filter: blur(10px) saturate(120%);
+    }
+
+    .avatar{
+      width: var(--avatar-size);
+      height: var(--avatar-size);
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255,255,255,.2);
+      box-shadow: 0 10px 24px rgba(0,0,0,.3);
+      background: #0f172a;
+    }
+
+    .name{
+      margin: 0;
+      font-weight: 800;
+      letter-spacing: .2px;
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      line-height: 1.1;
+    }
+
+    .tagline{
+      margin: 0;
+      max-width: 52ch;
+      color: var(--hero-fg-muted);
+      font-size: clamp(1rem, 1.6vw, 1.125rem);
+    }
+
+    /* Layout switch: on larger screens, put avatar and text side-by-side */
+    @media (min-width: 640px){
+      .profile-card{
+        grid-template-columns: auto 1fr;
+        justify-items: start;
+        text-align: left;
+        padding: 36px 40px;
+        column-gap: 24px;
+      }
+      .name{ font-size: clamp(2rem, 3.5vw, 3rem); }
+    }
+
+    /* Reduced motion preference */
+    @media (prefers-reduced-motion: reduce){
+      .hero::before, .hero::after{ filter: none; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <div class="profile-card" role="region" aria-label="Profil">
+        <img
+          class="avatar"
+          src="https://yt3.ggpht.com/oOPOyKPmrM2Mjsqu66CSG_1uDCXowu-WGqZswu16b2OQGxMRcaQI8P9gnSHEq8K6s-kSOYBKhA=s88-c-k-c0x00ffffff-no-rj"
+          alt="Foto profil Nama Lengkap Anda"
+          width="256" height="256"
+          loading="eager" decoding="async"
+        />
+        <div>
+          <h1 id="hero-title" class="name">Hari Subagyo</h1>
+          <p class="tagline">Tagline singkat Anda dalam satu kalimat—jelas, padat, dan menggambarkan keahlian inti.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
